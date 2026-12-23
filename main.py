@@ -9,7 +9,9 @@ import os
 import shutil
 
 
-def publish(source="PREDICTED.json", target="/output/PREDICTED.json"):
+def publish(source=None, target="/output/PREDICTED.json"):
+    if source is None:
+        source = os.path.join(os.path.dirname(os.path.abspath(__file__)), "PREDICTED.json")
     # Fail loudly on a malformed bind file instead of shipping it silently;
     # the bytes themselves are copied unchanged for byte-identical reruns.
     with open(source, "rb") as fh:
